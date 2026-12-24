@@ -1,14 +1,14 @@
 providers:
   - id: file://provider.py
-    label: "Qwen3.8 27B"
+    label: "Gemma 4 12B"
     config:
-      model: qwen3.8:27b
+      model: gemma4:12b
   - id: file://provider.py
-    label: "gpt-oss 20B"
+    label: "Qwen2.5 Coder 14B"
     config:
-      model: gpt-oss:20b
+      model: qwen2.5-coder:14b
 
-prompts: 
+prompts:
   - id: prompts.py:generate_prompt
     label: Basic
   - id: prompts.py:generate_prompt_with_examples
