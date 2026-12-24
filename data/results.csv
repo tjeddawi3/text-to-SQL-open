@@ -1,0 +1,1217 @@
+Description,user_query,[Gemma 4 12B] Basic,Status,Score,Named Scores,Grader Reason,Comment,[Gemma 4 12B] Few-Shot Examples,Status,Score,Named Scores,Grader Reason,Comment,[Gemma 4 12B] Chain of Thought & Few-Shot Examples,Status,Score,Named Scores,Grader Reason,Comment,"[Gemma 4 12B] RAG, Few-Shot Examples, & Chain of Thought",Status,Score,Named Scores,Grader Reason,Comment,[Qwen2.5 Coder 14B] Basic,Status,Score,Named Scores,Grader Reason,Comment,[Qwen2.5 Coder 14B] Few-Shot Examples,Status,Score,Named Scores,Grader Reason,Comment,[Qwen2.5 Coder 14B] Chain of Thought & Few-Shot Examples,Status,Score,Named Scores,Grader Reason,Comment,"[Qwen2.5 Coder 14B] RAG, Few-Shot Examples, & Chain of Thought",Status,Score,Named Scores,Grader Reason,Comment
+Check syntax of simple query,What are the names of all employees in the Engineering department?,"<sql>
+SELECT
+  T1.name
+FROM employees AS T1
+JOIN departments AS T2
+  ON T1.department_id = T2.id
+WHERE
+  T2.name = 'Engineering';
+</sql>",PASS,1.00,,All assertions passed,,<sql>SELECT e.name FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering';</sql>,PASS,1.00,,All assertions passed,,"<thought_process>
+1. The user wants to find employee names based on a department name.
+2. The employee names are in the `employees` table, and the department names are in the `departments` table.
+3. I need to join the `employees` table with the `departments` table on the `department_id` and `id` columns.
+4. Filter the results where the department name is 'Engineering'.
+5. Select the `name` column from the `employees` table.
+</thought_process>
+<sql>SELECT e.name FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering';</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. The user wants to find employee names based on a department name.
+2. I need to join the `employees` table with the `departments` table.
+3. The join condition is `employees.department_id = departments.id`.
+4. I need to filter the results where `departments.name` is 'Engineering'.
+5. The final output should be the `name` column from the `employees` table.
+</thought_process>
+<sql>SELECT e.name FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering';</sql>",PASS,1.00,,All assertions passed,,"<sql>
+SELECT employees.name FROM employees JOIN departments ON employees.department_id = departments.id WHERE departments.name = 'Engineering';
+</sql>",PASS,1.00,,All assertions passed,,<sql>SELECT e.name FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering';</sql>,PASS,1.00,,All assertions passed,,"<thought_process>
+1. The department name is in the departments table, so we need to join the employees table to the departments table.
+2. We match the employees.department_id with the departments.id to link each employee to their respective department.
+3. We filter the results to only include employees in the Engineering department.
+4. We select the names of these employees.
+</thought_process>
+<sql>SELECT e.name FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering';</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. The department name is in the departments table, so we need to join the employees table to the departments table.
+2. We match the employees.department_id with the departments.id to link each employee to their respective department.
+3. We filter the results to only include employees in the Engineering department.
+4. We select the names of these employees.
+</thought_process>
+<sql>SELECT e.name FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering';</sql>",PASS,1.00,,All assertions passed,
+Validate count of employees in Engineering department,How many employees are in the Engineering department?,"<sql>
+SELECT COUNT(*) FROM employees JOIN departments ON employees.department_id = departments.id WHERE departments.name = 'Engineering';
+</sql>",PASS,1.00,,All assertions passed,,<sql>SELECT COUNT(e.id) FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering';</sql>,PASS,1.00,,All assertions passed,,"<thought_process>
+1. The query asks for a count of employees in a specific department (""Engineering"").
+2. I need to join the `employees` table with the `departments` table because the department name is in the `departments` table and the employee records are in the `employees` table.
+3. Join condition: `employees.department_id = departments.id`.
+4. Filter condition: `departments.name = 'Engineering'`.
+5. Use the `COUNT(*)` function to get the total number of employees.
+</thought_process>
+<sql>SELECT COUNT(*) FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering';</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. The query asks for a count of employees in a specific department (""Engineering"").
+2. I need to join the `employees` table with the `departments` table because the department name is in the `departments` table and the employee records are in the `employees` table.
+3. The join condition is `employees.department_id = departments.id`.
+4. I need to filter the results where `departments.name` is 'Engineering'.
+5. I will use the `COUNT(*)` function to get the total number of employees.
+</thought_process>
+<sql>SELECT COUNT(*) FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering';</sql>",PASS,1.00,,All assertions passed,,"<sql>
+SELECT COUNT(*) FROM employees WHERE department_id = (SELECT id FROM departments WHERE name = 'Engineering');
+</sql>",PASS,1.00,,All assertions passed,,<sql>SELECT COUNT(*) FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering';</sql>,PASS,1.00,,All assertions passed,,"<thought_process>
+1. The department name is in the departments table, so join employees to departments.
+2. Match employees.department_id with departments.id.
+3. Keep only the Engineering department and count the number of employees.
+</thought_process>
+<sql>SELECT COUNT(*) FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering';</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. The department name is in the departments table, so we need to join the employees table to the departments table.
+2. We match the employees.department_id with the departments.id to link each employee to their respective department.
+3. We filter the results to only include employees in the Engineering department.
+4. We count the number of employees in the filtered results.
+</thought_process>
+<sql>SELECT COUNT(e.id) FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering';</sql>",PASS,1.00,,All assertions passed,
+Check specific employee details in Engineering department,"Give me the name, age, and salary of the oldest employee in the Engineering department.","<sql>
+SELECT
+  T1.name,
+  T1.age,
+  T1.salary
+FROM employees AS T1
+JOIN departments AS T2
+  ON T1.department_id = T2.id
+WHERE
+  T2.name = 'Engineering'
+ORDER BY
+  T1.age DESC
+LIMIT 1;
+</sql>",PASS,1.00,,All assertions passed,,"<sql>SELECT e.name, e.age, e.salary FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering' ORDER BY e.age DESC LIMIT 1;</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. I need to retrieve the name, age, and salary of an employee.
+2. The employee must belong to the 'Engineering' department, which requires joining the `employees` table with the `departments` table on `department_id`.
+3. To find the ""oldest"" employee, I need to find the record with the maximum `age` within that specific department.
+4. I can achieve this by ordering the results by `age` in descending order and limiting the result to 1.
+</thought_process>
+<sql>SELECT e.name, e.age, e.salary FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering' ORDER BY e.age DESC LIMIT 1;</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. I need to retrieve the `name`, `age`, and `salary` from the `employees` table.
+2. I need to filter by the department name 'Engineering', which requires joining the `employees` table with the `departments` table on `employees.department_id = departments.id`.
+3. To find the ""oldest"" employee, I need to find the record with the maximum `age` within that specific department.
+4. I can achieve this by ordering the results by `age` in descending order and limiting the result to 1.
+</thought_process>
+<sql>SELECT e.name, e.age, e.salary FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering' ORDER BY e.age DESC LIMIT 1;</sql>",PASS,1.00,,All assertions passed,,"<sql>
+SELECT name, age, salary
+FROM employees
+WHERE department_id = (SELECT id FROM departments WHERE name = 'Engineering')
+ORDER BY age DESC
+LIMIT 1;
+</sql>",PASS,1.00,,All assertions passed,,"<sql>
+SELECT e.name, e.age, e.salary 
+FROM employees e 
+JOIN departments d ON e.department_id = d.id 
+WHERE d.name = 'Engineering' 
+ORDER BY e.age DESC 
+LIMIT 1;
+</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. The query asks for information about employees, so we need to use the employees table.
+2. We need to filter employees by the Engineering department, which requires joining the employees table with the departments table.
+3. Match employees.department_id with departments.id to link each employee to their department.
+4. Filter the joined table to only include employees in the Engineering department.
+5. Order the filtered results by age in descending order to get the oldest employee at the top.
+6. Use LIMIT 1 to select only the top row, which will be the oldest employee.
+7. Select the name, age, and salary columns from the employees table for the output.
+</thought_process>
+<sql>SELECT e.name, e.age, e.salary FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering' ORDER BY e.age DESC LIMIT 1;</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. The department name is in departments, so join employees to departments.
+2. Match employees.department_id with departments.id.
+3. Keep only the Engineering department.
+4. Order the results by age in descending order to get the oldest employee first.
+5. Limit the results to 1 to get only the oldest employee.
+6. Select the name, age, and salary columns.
+</thought_process>
+<sql>SELECT e.name, e.age, e.salary FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.name = 'Engineering' ORDER BY e.age DESC LIMIT 1;</sql>",PASS,1.00,,All assertions passed,
+"Find the average salary of employees in departments located in 'New York', but only for departments with more than 5 employees",What's the average salary for employees in New York-based departments that have more than 5 staff members?,"<sql>
+SELECT AVG(e.salary)
+FROM employees e
+JOIN departments d ON e.department_id = d.id
+WHERE d.location = 'New York'
+AND d.id IN (
+    SELECT department_id
+    FROM employees
+    GROUP BY department_id
+    HAVING COUNT(*) > 5
+);
+</sql>",PASS,1.00,,All assertions passed,,"<sql>
+SELECT AVG(e.salary)
+FROM employees e
+JOIN departments d ON e.department_id = d.id
+WHERE d.location = 'New York'
+AND d.id IN (
+    SELECT department_id
+    FROM employees
+    GROUP BY department_id
+    HAVING COUNT(*) > 5
+);
+</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. I need to find the average salary of employees, which requires the `employees` table.
+2. I need to filter by departments located in 'New York', which requires joining the `departments` table.
+3. I need to filter for departments that have more than 5 staff members. This requires a subquery or a common table expression (CTE) to count employees per department.
+4. The logic flow:
+    a. Identify departments where `location = 'New York'`.
+    b. Filter those departments to only include those where the count of employees is > 5.
+    c. Calculate the average salary of employees belonging to those specific departments.
+5. SQL Construction:
+    - Join `employees` (e) and `departments` (d) on `e.department_id = d.id`.
+    - Use a subquery in the `WHERE` clause to identify the IDs of departments meeting the criteria (Location = 'New York' AND count > 5).
+    - Alternatively, use a `GROUP BY` and `HAVING` clause in a subquery to get the valid department IDs.
+</thought_process>
+<sql>
+SELECT AVG(e.salary)
+FROM employees e
+JOIN departments d ON e.department_id = d.id
+WHERE d.location = 'New York'
+AND d.id IN (
+    SELECT department_id
+    FROM employees
+    GROUP BY department_id
+    HAVING COUNT(*) > 5
+);
+</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. I need to calculate the average salary of employees.
+2. I need to filter departments based on two conditions:
+    a. The location must be 'New York'.
+    b. The department must have more than 5 staff members.
+3. To handle the ""more than 5 staff members"" condition, I need to group the employees by department and count them.
+4. I will join the `employees` table with the `departments` table on `employees.department_id = departments.id`.
+5. I will use a subquery or a CTE to identify the IDs of departments located in 'New York' that have a count of employees > 5.
+6. Finally, I will select the average salary from the employees belonging to those specific department IDs.
+</thought_process>
+<sql>
+SELECT AVG(salary) 
+FROM employees 
+WHERE department_id IN (
+    SELECT d.id 
+    FROM departments d 
+    JOIN employees e ON d.id = e.department_id 
+    WHERE d.location = 'New York' 
+    GROUP BY d.id 
+    HAVING COUNT(e.id) > 5
+);
+</sql>",PASS,1.00,,All assertions passed,,"<sql>
+SELECT AVG(employees.salary) 
+FROM employees 
+JOIN departments ON employees.department_id = departments.id 
+WHERE departments.location = 'New York' 
+GROUP BY departments.id 
+HAVING COUNT(employees.id) > 5;
+</sql>",PASS,1.00,,All assertions passed,,"<sql>
+SELECT AVG(e.salary) 
+FROM employees e 
+JOIN departments d ON e.department_id = d.id 
+WHERE d.location = 'New York' 
+GROUP BY d.id 
+HAVING COUNT(e.id) > 5;
+</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. **Identify the Relevant Tables**: The query involves employees and their departments, so both the `employees` and `departments` tables are needed.
+2. **Join the Tables**: To link employees with their respective departments, join the `employees` table (`e`) with the `departments` table (`d`) on the `department_id` field.
+3. **Filter by Location**: The departments must be based in New York, so filter the joined table where `d.location = 'New York'`.
+4. **Group by Department**: Since the query asks for the average salary per department, group the results by `d.id` (department ID).
+5. **Count Staff Members**: Use the `HAVING` clause to filter groups (departments) that have more than 5 employees. This is done by counting the number of employees in each department using `COUNT(e.id) > 5`.
+6. **Calculate Average Salary**: Finally, calculate the average salary for each department that meets the criteria using `AVG(e.salary)`.
+</thought_process>
+
+<sql>
+SELECT AVG(e.salary) 
+FROM employees e 
+JOIN departments d ON e.department_id = d.id 
+WHERE d.location = 'New York' 
+GROUP BY d.id 
+HAVING COUNT(e.id) > 5;
+</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. **Identify the Relevant Tables**: The query involves employees and their departments, so both the `employees` and `departments` tables are needed.
+2. **Join the Tables**: Since the department location is in the `departments` table and the salary is in the `employees` table, we need to join these tables on the `department_id` field.
+3. **Filter by Location**: We need to filter the departments to only include those located in New York.
+4. **Group by Department**: To count the number of staff members in each department, we need to group the results by department.
+5. **Filter by Staff Count**: We need to filter the grouped results to only include departments with more than 5 staff members.
+6. **Calculate the Average Salary**: Finally, we calculate the average salary for the employees in the filtered departments.
+</thought_process>
+
+<sql>
+SELECT AVG(e.salary) 
+FROM employees e 
+JOIN departments d ON e.department_id = d.id 
+WHERE d.location = 'New York' 
+GROUP BY d.id 
+HAVING COUNT(e.id) > 5;
+</sql>",PASS,1.00,,All assertions passed,
+"Find employees who earn more than their department's average salary, along with the percentage difference","Which employees earn above their department's average salary, and by what percentage?","<sql>
+SELECT
+  e.name,
+  ((e.salary - avg_salaries.avg_salary) / avg_salaries.avg_salary) * 100 AS percentage_above
+FROM employees e
+JOIN (
+  SELECT
+    department_id,
+    AVG(salary) AS avg_salary
+  FROM employees
+  GROUP BY department_id
+) AS avg_salaries
+ON e.department_id = avg_salaries.department_id
+WHERE e.salary > avg_salaries.avg_salary;
+</sql>",FAIL,0.00,,SQL failed or produced invalid results.,,"<sql>
+SELECT 
+    e.name, 
+    e.salary, 
+    ((e.salary - dept_avg.avg_salary) / dept_avg.avg_salary) * 100 AS percentage_above
+FROM employees e
+JOIN (
+    SELECT department_id, AVG(salary) AS avg_salary 
+    FROM employees 
+    GROUP BY department_id
+) dept_avg ON e.department_id = dept_avg.department_id
+WHERE e.salary > dept_avg.avg_salary;
+</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. I need to compare each employee's salary to the average salary of their specific department.
+2. This requires a subquery or a window function to calculate the average salary per department. Since SQLite supports window functions, `AVG(salary) OVER(PARTITION BY department_id)` is an efficient way to get the department average for every row.
+3. I will select the employee's name, their salary, and the calculated department average.
+4. I need to filter the results where the employee's salary is greater than the department average.
+5. To calculate the percentage, I'll use the formula: `((salary - avg_dept_salary) / avg_dept_salary) * 100`.
+6. I will join the employees table with the departments table if I need the department name, but the query asks for ""employees"" and ""department's average"", so I'll focus on the employee details and the calculation.
+</thought_process>
+
+<sql>
+SELECT 
+    e.name, 
+    e.salary, 
+    avg_salaries.avg_salary,
+    ((e.salary - avg_salaries.avg_salary) / avg_salaries.avg_salary) * 100 AS percentage_above
+FROM (
+    SELECT id, name, salary, department_id, 
+           AVG(salary) OVER(PARTITION BY department_id) as avg_salary 
+    FROM employees
+) e
+JOIN (
+    SELECT department_id, AVG(salary) as avg_salary 
+    FROM employees 
+    GROUP BY department_id
+) avg_salaries ON e.department_id = avg_salaries.department_id
+WHERE e.salary > avg_salaries.avg_salary;
+</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. I need to compare each employee's salary to the average salary of their specific department.
+2. This requires a subquery or a window function to calculate the average salary per department. Since SQLite supports window functions, `AVG(salary) OVER(PARTITION BY department_id)` is the most efficient way to get the department average for each row.
+3. I need to join the `employees` table with the `departments` table to get the department names (optional, but good for clarity) or just use the `department_id` from the `employees` table.
+4. The calculation for the percentage is: `((employee_salary - department_avg) / department_avg) * 100`.
+5. I will filter the results to only include those where the employee's salary is greater than the department average.
+6. I will select the employee's name, their salary, the department average, and the calculated percentage.
+</thought_process>
+
+<sql>
+SELECT 
+    e.name, 
+    e.salary, 
+    dept_avg.avg_salary,
+    ((e.salary - dept_avg.avg_salary) / dept_avg.avg_salary) * 100 AS percentage_above
+FROM (
+    SELECT id, name, salary, department_id, 
+           AVG(salary) OVER(PARTITION BY department_id) as avg_salary 
+    FROM employees
+) e
+JOIN (
+    SELECT department_id, AVG(salary) as avg_salary 
+    FROM employees 
+    GROUP BY department_id
+) dept_avg ON e.department_id = dept_avg.department_id
+WHERE e.salary > dept_avg.avg_salary;
+</sql>",PASS,1.00,,All assertions passed,,"<sql>
+SELECT e.name, e.salary, d.name AS department_name, 
+       ((e.salary - d.avg_salary) / d.avg_salary) * 100 AS percentage_above_avg
+FROM employees e
+JOIN (
+    SELECT department_id, AVG(salary) AS avg_salary
+    FROM employees
+    GROUP BY department_id
+) d ON e.department_id = d.department_id
+WHERE e.salary > d.avg_salary;
+</sql>",FAIL,0.00,,SQL failed or produced invalid results.,,"<sql>
+SELECT e.name, e.salary, d.name AS department, ((e.salary - d_avg.avg_salary) / d_avg.avg_salary) * 100 AS percentage_above_avg
+FROM employees e
+JOIN departments d ON e.department_id = d.id
+JOIN (
+    SELECT department_id, AVG(salary) AS avg_salary
+    FROM employees
+    GROUP BY department_id
+) d_avg ON e.department_id = d_avg.department_id
+WHERE e.salary > d_avg.avg_salary;
+</sql>",FAIL,0.00,,SQL failed or produced invalid results.,,"<thought_process>
+1. **Identify the Tables and Columns**: We need data from both the `employees` and `departments` tables. Specifically, we need the `salary` column from `employees` and the `department_id` to join with `departments`.
+
+2. **Join the Tables**: To get the department's average salary for each employee, we need to join the `employees` table with the `departments` table on the `department_id`.
+
+3. **Calculate the Department's Average Salary**: Use a subquery or a common table expression (CTE) to calculate the average salary for each department. This will be used to compare with each employee's salary.
+
+4. **Filter Employees**: Select only those employees whose salary is above the average salary of their department.
+
+5. **Calculate the Percentage Difference**: For each employee, calculate the percentage by which their salary exceeds the department's average salary.
+
+6. **Return the Results**: Select the employee's name, their salary, the department's average salary, and the calculated percentage difference.
+</thought_process>
+
+<sql>
+WITH DepartmentAverage AS (
+    SELECT department_id, AVG(salary) AS avg_salary
+    FROM employees
+    GROUP BY department_id
+)
+SELECT e.name, e.salary, da.avg_salary, 
+       ((e.salary - da.avg_salary) / da.avg_salary) * 100 AS percentage_above_avg
+FROM employees e
+JOIN DepartmentAverage da ON e.department_id = da.department_id
+WHERE e.salary > da.avg_salary;
+</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. **Identify the required information**: We need to find employees whose salary is above the average salary of their respective departments and calculate the percentage by which their salary exceeds the department's average salary.
+
+2. **Determine the tables involved**: The `employees` table contains the salary information, and the `departments` table is needed to group employees by their departments.
+
+3. **Join the tables**: We need to join the `employees` table with the `departments` table on the `department_id` to link each employee to their department.
+
+4. **Calculate the department's average salary**: Use a subquery or a common table expression (CTE) to calculate the average salary for each department.
+
+5. **Filter employees based on their salary**: Compare each employee's salary with the department's average salary to find those who earn above the average.
+
+6. **Calculate the percentage difference**: For each employee earning above the average, calculate the percentage by which their salary exceeds the department's average salary.
+
+7. **Construct the SQL query**: Combine the above steps into a SQL query that performs the necessary calculations and returns the required information.
+</thought_process>
+
+<sql>
+WITH DepartmentAverageSalaries AS (
+    SELECT department_id, AVG(salary) AS avg_salary
+    FROM employees
+    GROUP BY department_id
+)
+SELECT e.name, e.salary, ((e.salary - das.avg_salary) / das.avg_salary) * 100 AS percentage_above_avg
+FROM employees e
+JOIN DepartmentAverageSalaries das ON e.department_id = das.department_id
+WHERE e.salary > das.avg_salary;
+</sql>",PASS,1.00,,All assertions passed,
+Complex hierarchical query with multiple aggregations,"For each department, show the name of the highest paid employee, their salary, and the percentage difference between their salary and the average salary of the next 3 highest paid employees in that department","<sql>
+WITH RankedEmployees AS (
+    SELECT 
+        d.name AS department_name,
+        e.name AS employee_name,
+        e.salary,
+        ROW_NUMBER() OVER (PARTITION BY d.id ORDER BY e.salary DESC) as rank_num
+    FROM departments d
+    JOIN employees e ON d.id = e.department_id
+),
+NextThreeAvg AS (
+    SELECT 
+        department_name,
+        employee_name,
+        salary,
+        rank_num,
+        (SELECT AVG(salary) 
+         FROM (
+             SELECT e2.salary, 
+                    ROW_NUMBER() OVER (PARTITION BY d2.id ORDER BY e2.salary DESC) as r2
+             FROM employees e2
+             JOIN departments d2 ON e2.department_id = d2.id
+             WHERE d2.name = RankedEmployees.department_name
+         ) AS sub 
+         WHERE r2 > rank_num AND r2 <= rank_num + 3
+        ) as avg_next_three
+    FROM RankedEmployees
+)
+SELECT 
+    department_name,
+    employee_name,
+    salary,
+    CASE 
+        WHEN avg_next_three IS NULL THEN NULL 
+        ELSE ((salary - avg_next_three) / avg_next_three) * 100 
+    END as percentage_difference
+FROM NextThreeAvg
+WHERE rank_num = 1;
+</sql>",PASS,1.00,,All assertions passed,,"<sql>
+WITH RankedEmployees AS (
+    SELECT 
+        d.name AS department_name,
+        e.name AS employee_name,
+        e.salary,
+        ROW_NUMBER() OVER (PARTITION BY d.id ORDER BY e.salary DESC) as rank_num
+    FROM employees e
+    JOIN departments d ON e.department_id = d.id
+),
+DeptStats AS (
+    SELECT 
+        department_name,
+        employee_name,
+        salary,
+        rank_num,
+        (SELECT AVG(salary) 
+         FROM (
+             SELECT e2.salary, 
+                    ROW_NUMBER() OVER (PARTITION BY e2.department_id ORDER BY e2.salary DESC) as r2
+             FROM employees e2
+             JOIN departments d2 ON e2.department_id = d2.id
+             WHERE d2.name = (SELECT name FROM departments WHERE id = (SELECT department_id FROM employees WHERE name = RE.employee_name LIMIT 1))
+         ) sub 
+         WHERE r2 > 1 AND r2 <= 4
+        ) as avg_next_3
+    FROM RankedEmployees RE
+)
+SELECT 
+    department_name,
+    employee_name,
+    salary,
+    ((salary - avg_next_3) / avg_next_3) * 100 as percentage_difference
+FROM DeptStats
+WHERE rank_num = 1;
+</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. The goal is to find the highest-paid employee per department and compare their salary to the average of the next 3 highest-paid employees in that same department.
+2. I need to join `employees` and `departments` to get the department names.
+3. To handle the ""next 3 highest paid"" logic, I should use a Window Function. Specifically, `ROW_NUMBER()` or `RANK()` partitioned by `department_id` ordered by `salary` descending.
+4. I will use a Common Table Expression (CTE) to rank employees by salary within each department.
+5. In the second step of the query, I will calculate the average salary of the employees ranked 2 through 4 (the ""next 3"") for each department.
+6. Finally, I will join the highest-paid employee (Rank 1) with the average of the next 3 (Ranks 2-4) to calculate the percentage difference: `((Highest - Average_Next_3) / Average_Next_3) * 100`.
+7. Note: If a department has fewer than 4 employees, the ""next 3"" average will be based on whatever is available (1, 2, or 3 employees).
+8. I will use a subquery or a window function to calculate the average of the next 3. A cleaner way is to use a window function `AVG(...) OVER(...)` but since it's a specific range (2-4), I'll use a CTE to rank them first.
+9. Let's refine:
+   - CTE `RankedEmployees`: Select name, salary, department_id, and `ROW_NUMBER() OVER (PARTITION BY department_id ORDER BY salary DESC) as rank_num`.
+   - CTE `NextThreeAvg`: Calculate the average salary for ranks 2, 3, and 4 per department.
+   - Final Select: Join `RankedEmployees` (where rank = 1) with `NextThreeAvg` and calculate the percentage.
+</thought_process>
+
+<sql>
+WITH RankedEmployees AS (
+    SELECT 
+        e.name AS employee_name,
+        e.salary,
+        e.department_id,
+        d.name AS department_name,
+        ROW_NUMBER() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) as rank_num
+    FROM employees e
+    JOIN departments d ON e.department_id = d.id
+),
+NextThreeAvg AS (
+    SELECT 
+        department_id,
+        AVG(salary) as avg_next_3
+    FROM RankedEmployees
+    WHERE rank_num BETWEEN 2 AND 4
+    GROUP BY department_id
+)
+SELECT 
+    r.department_name,
+    r.employee_name,
+    r.salary,
+    CASE 
+        WHEN n.avg_next_3 IS NULL OR n.avg_next_3 = 0 THEN NULL 
+        ELSE ((r.salary - n.avg_next_3) / n.avg_next_3) * 100 
+    END AS percentage_difference
+FROM RankedEmployees r
+LEFT JOIN NextThreeAvg n ON r.department_id = n.department_id
+WHERE r.rank_num = 1;
+</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. The query requires information from both `employees` and `departments` tables.
+2. I need to group the data by department.
+3. For each department, I need to identify the highest-paid employee.
+4. I also need to calculate the average salary of the next 3 highest-paid employees in that same department.
+5. To achieve this efficiently, I can use window functions:
+    - `ROW_NUMBER()` or `RANK()` to order employees by salary descending within each department.
+    - A window function to calculate the average salary of the ""next 3"" employees. However, a standard window function like `AVG(...) OVER(...)` doesn't easily skip the first row.
+    - A better approach: Use a Common Table Expression (CTE) to rank employees by salary within each department.
+    - In the second step, calculate the average salary of employees ranked 2, 3, and 4 within each department.
+    - Finally, join these results to get the highest paid employee (rank 1) and the calculated average of ranks 2-4.
+6. Calculation: (Highest Salary - Average of next 3) / Average of next 3 * 100 (or similar percentage logic). The prompt asks for ""percentage difference between their salary and the average salary of the next 3"". Formula: ((Highest - AvgNext3) / AvgNext3) * 100.
+7. Handle cases where there are fewer than 3 employees after the top one (the average will just be of whatever is available).
+</thought_process>
+
+<sql>
+WITH RankedEmployees AS (
+    SELECT 
+        d.name AS department_name,
+        e.name AS employee_name,
+        e.salary,
+        ROW_NUMBER() OVER (PARTITION BY d.id ORDER BY e.salary DESC) as rank_desc
+    FROM employees e
+    JOIN departments d ON e.department_id = d.id
+),
+NextThreeAvg AS (
+    SELECT 
+        department_name,
+        AVG(salary) as avg_next_3
+    FROM RankedEmployees
+    WHERE rank_desc BETWEEN 2 AND 4
+    GROUP BY department_name
+)
+SELECT 
+    r.department_name,
+    r.employee_name,
+    r.salary,
+    CASE 
+        WHEN a.avg_next_3 IS NULL OR a.avg_next_3 = 0 THEN NULL 
+        ELSE ((r.salary - a.avg_next_3) / a.avg_next_3) * 100 
+    END AS percentage_difference
+FROM RankedEmployees r
+LEFT JOIN NextThreeAvg a ON r.department_name = a.department_name
+WHERE r.rank_desc = 1;
+</sql>",PASS,1.00,,All assertions passed,,"<sql>
+WITH RankedEmployees AS (
+    SELECT 
+        e.id,
+        e.name,
+        e.salary,
+        d.name AS department_name,
+        e.department_id,
+        RANK() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) AS salary_rank
+    FROM 
+        employees e
+    JOIN 
+        departments d ON e.department_id = d.id
+),
+TopEmployees AS (
+    SELECT 
+        id,
+        name,
+        salary,
+        department_name,
+        department_id
+    FROM 
+        RankedEmployees
+    WHERE 
+        salary_rank = 1
+),
+NextThreeSalaries AS (
+    SELECT 
+        e.id,
+        e.name,
+        e.salary,
+        d.name AS department_name,
+        e.department_id,
+        AVG(e.salary) OVER (PARTITION BY e.department_id ORDER BY e.salary DESC ROWS BETWEEN 2 FOLLOWING AND 4 FOLLOWING) AS avg_next_three_salary
+    FROM 
+        employees e
+    JOIN 
+        departments d ON e.department_id = d.id
+    WHERE 
+        salary_rank BETWEEN 2 AND 4
+)
+SELECT 
+    te.name AS highest_paid_employee,
+    te.salary AS highest_paid_salary,
+    (te.salary - nts.avg_next_three_salary) / nts.avg_next_three_salary * 100 AS percentage_difference
+FROM 
+    TopEmployees te
+JOIN 
+    NextThreeSalaries nts ON te.department_id = nts.department_id;
+</sql>",FAIL,0.67,,SQL failed to execute. Invalid or no results,,"<sql>
+WITH RankedEmployees AS (
+    SELECT 
+        e.name AS employee_name,
+        e.salary,
+        d.name AS department_name,
+        RANK() OVER (PARTITION BY d.id ORDER BY e.salary DESC) AS salary_rank
+    FROM 
+        employees e
+    JOIN 
+        departments d ON e.department_id = d.id
+),
+TopEmployees AS (
+    SELECT 
+        employee_name,
+        salary,
+        department_name
+    FROM 
+        RankedEmployees
+    WHERE 
+        salary_rank = 1
+),
+NextThreeSalaries AS (
+    SELECT 
+        e.name AS employee_name,
+        e.salary,
+        d.name AS department_name,
+        AVG(e.salary) AS avg_next_three_salary
+    FROM 
+        employees e
+    JOIN 
+        departments d ON e.department_id = d.id
+    WHERE 
+        e.salary < (SELECT salary FROM TopEmployees WHERE department_name = d.name)
+    GROUP BY 
+        d.id
+    ORDER BY 
+        salary DESC
+    LIMIT 3
+)
+SELECT 
+    te.employee_name AS top_employee_name,
+    te.salary AS top_employee_salary,
+    (te.salary - nts.avg_next_three_salary) / nts.avg_next_three_salary * 100 AS percentage_difference
+FROM 
+    TopEmployees te
+JOIN 
+    NextThreeSalaries nts ON te.department_name = nts.department_name;
+</sql>",FAIL,0.67,,SQL executed successfully. Invalid or no results,,"<thought_process>
+1. **Identify the required information**: We need to find the highest paid employee in each department, their salary, and the percentage difference between their salary and the average salary of the next 3 highest paid employees in that department.
+
+2. **Determine the tables involved**: The `employees` table is sufficient as it contains the necessary information about employees, including their department, salary, and name.
+
+3. **Find the highest paid employee in each department**:
+   - Use a subquery to rank employees within each department based on their salary in descending order.
+   - Use the `ROW_NUMBER()` window function to assign a rank to each employee within their department.
+
+4. **Calculate the average salary of the next 3 highest paid employees**:
+   - For each employee, find the average salary of the next 3 employees with higher salaries in the same department.
+   - Use a subquery to filter employees with a rank between 2 and 4 (inclusive) and calculate the average salary.
+
+5. **Calculate the percentage difference**:
+   - Compute the percentage difference between the highest paid employee's salary and the average salary of the next 3 employees.
+
+6. **Construct the SQL query**:
+   - Use a common table expression (CTE) to rank employees and calculate the average salary of the next 3 employees.
+   - Select the required columns and calculate the percentage difference.
+
+</thought_process>
+
+<sql>
+WITH RankedEmployees AS (
+    SELECT
+        e.id,
+        e.name,
+        e.department_id,
+        e.salary,
+        ROW_NUMBER() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) AS rank,
+        AVG(e2.salary) AS next_3_avg_salary
+    FROM
+        employees e
+    LEFT JOIN
+        employees e2 ON e.department_id = e2.department_id AND e.salary < e2.salary
+    GROUP BY
+        e.id, e.name, e.department_id, e.salary
+    HAVING
+        rank = 1
+)
+SELECT
+    re.name,
+    re.salary,
+    re.next_3_avg_salary,
+    ((re.salary - re.next_3_avg_salary) / re.next_3_avg_salary) * 100 AS percentage_difference
+FROM
+    RankedEmployees re;
+</sql>",FAIL,0.67,,SQL failed to execute. Invalid or no results,,"<thought_process>
+1. **Identify the required information**: We need to find the highest paid employee in each department, their salary, and the percentage difference between their salary and the average salary of the next 3 highest paid employees in that department.
+
+2. **Join tables**: Since we need department names, we will join the `employees` table with the `departments` table on `department_id`.
+
+3. **Rank employees by salary**: Use the `ROW_NUMBER()` window function to rank employees within each department based on their salary in descending order.
+
+4. **Filter the highest paid employee**: Use a subquery to filter out the highest paid employee in each department.
+
+5. **Calculate the average salary of the next 3 highest paid employees**: Use another subquery to calculate the average salary of the next 3 highest paid employees in each department.
+
+6. **Calculate the percentage difference**: Compute the percentage difference between the highest paid employee's salary and the average salary of the next 3 highest paid employees.
+
+7. **Select the required columns**: Finally, select the department name, the highest paid employee's name, their salary, and the calculated percentage difference.
+</thought_process>
+
+<sql>
+WITH RankedEmployees AS (
+    SELECT 
+        e.name AS employee_name,
+        e.salary,
+        d.name AS department_name,
+        ROW_NUMBER() OVER (PARTITION BY d.id ORDER BY e.salary DESC) AS salary_rank
+    FROM 
+        employees e
+    JOIN 
+        departments d ON e.department_id = d.id
+),
+HighestPaid AS (
+    SELECT 
+        employee_name,
+        salary,
+        department_name
+    FROM 
+        RankedEmployees
+    WHERE 
+        salary_rank = 1
+),
+NextThree AS (
+    SELECT 
+        department_name,
+        AVG(salary) AS avg_salary_next_three
+    FROM 
+        RankedEmployees
+    WHERE 
+        salary_rank BETWEEN 2 AND 4
+    GROUP BY 
+        department_name
+)
+SELECT 
+    h.department_name,
+    h.employee_name,
+    h.salary,
+    ((h.salary - n.avg_salary_next_three) / n.avg_salary_next_three) * 100 AS percentage_difference
+FROM 
+    HighestPaid h
+JOIN 
+    NextThree n ON h.department_name = n.department_name;
+</sql>",PASS,1.00,,All assertions passed,
+Department budget allocation analysis,"Analyze the budget allocation across departments. Calculate the percentage of total salary budget each department consumes. Then, for each department, show the top 3 highest-paid employees and what percentage of the department's budget their salaries represent. Finally, calculate a 'budget efficiency' score for each department, defined as the department's percentage of total employees divided by its percentage of total salary budget.","<sql>
+WITH TotalStats AS (
+    SELECT SUM(salary) as total_salary_budget, COUNT(*) as total_employees FROM employees
+),
+DeptStats AS (
+    SELECT 
+        d.id as dept_id,
+        d.name as dept_name,
+        SUM(e.salary) as dept_salary_sum,
+        COUNT(e.id) as dept_employee_count
+    FROM departments d
+    JOIN employees e ON d.id = e.department_id
+    GROUP BY d.id
+),
+DeptMetrics AS (
+    SELECT 
+        ds.*,
+        (ds.dept_salary_sum / ts.total_salary_budget) * 100 as dept_salary_pct,
+        (ds.dept_employee_count / ts.total_employees) * 100 as dept_emp_pct
+    FROM DeptStats ds, TotalStats ts
+),
+RankedEmployees AS (
+    SELECT 
+        dm.dept_name,
+        e.name as employee_name,
+        e.salary,
+        (e.salary / dm.dept_salary_sum) * 100 as emp_pct_of_dept_budget,
+        ROW_NUMBER() OVER (PARTITION BY dm.dept_id ORDER BY e.salary DESC) as rank
+    FROM employees e
+    JOIN DeptMetrics dm ON e.department_id = dm.dept_id
+)
+SELECT 
+    dm.dept_name,
+    dm.dept_salary_pct as dept_salary_budget_pct,
+    re.employee_name,
+    re.salary,
+    re.emp_pct_of_dept_budget,
+    (dm.dept_emp_pct / dm.dept_salary_pct) as budget_efficiency_score
+FROM DeptMetrics dm
+JOIN RankedEmployees re ON dm.dept_id = (SELECT id FROM departments WHERE name = dm.dept_name)
+WHERE re.rank <= 3
+ORDER BY dm.dept_name, re.salary DESC;
+</sql>",PASS,1.00,,All assertions passed,,"<sql>
+WITH TotalSalary AS (
+    SELECT SUM(salary) as total_sum FROM employees
+),
+DeptStats AS (
+    SELECT 
+        d.id as dept_id,
+        d.name as dept_name,
+        SUM(e.salary) as dept_total_salary,
+        COUNT(e.id) as dept_employee_count
+    FROM departments d
+    JOIN employees e ON d.id = e.department_id
+    GROUP BY d.id
+),
+TotalEmployees AS (
+    SELECT COUNT(*) as total_count FROM employees
+),
+DeptPercentages AS (
+    SELECT 
+        ds.*,
+        (ds.dept_total_salary / (SELECT total_sum FROM TotalSalary)) * 100 as pct_of_total_budget,
+        (ds.dept_employee_count / (SELECT total_count FROM TotalEmployees)) * 100 as pct_of_total_employees
+    FROM DeptStats ds
+),
+RankedEmployees AS (
+    SELECT 
+        e.department_id,
+        e.name as emp_name,
+        e.salary,
+        dp.dept_total_salary,
+        dp.pct_of_total_budget,
+        dp.pct_of_total_employees,
+        ROW_NUMBER() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) as rank
+    FROM employees e
+    JOIN DeptPercentages dp ON e.department_id = dp.dept_id
+)
+SELECT 
+    dept_name,
+    pct_of_total_budget,
+    emp_name,
+    salary,
+    (salary / dept_total_salary) * 100 as pct_of_dept_budget,
+    (pct_of_total_employees / pct_of_total_budget) as budget_efficiency
+FROM RankedEmployees
+WHERE rank <= 3
+ORDER BY dept_name, salary DESC;
+</sql>",FAIL,0.75,,SQL failed to execute. Invalid or incomplete analysis results,,"<thought_process>
+1. The query requires several layers of aggregation:
+    - Total salary budget across all departments.
+    - Total salary per department.
+    - Total employee count per department.
+    - Total employee count across the company.
+2. To calculate the ""percentage of total salary budget each department consumes"", I need a subquery or a CTE to get the sum of all salaries.
+3. To find the ""top 3 highest-paid employees"" per department, I need to use a window function (`ROW_NUMBER()` or `RANK()`) partitioned by `department_id` and ordered by `salary` descending.
+4. To calculate the ""percentage of the department's budget their salaries represent"", I need the sum of salaries for that specific department.
+5. To calculate the ""budget efficiency"" score:
+    - Department's percentage of total employees = (Count of employees in dept / Total employees)
+    - Department's percentage of total salary budget = (Sum of salaries in dept / Total salary budget)
+    - Efficiency = (Dept Employee % / Dept Salary %)
+6. Since SQLite supports Common Table Expressions (CTEs), I will structure the query as follows:
+    - `TotalStats`: Calculate total company salary and total employee count.
+    - `DeptStats`: Calculate total salary and employee count per department.
+    - `RankedEmployees`: Rank employees by salary within their departments and join with `DeptStats`.
+    - Final Select: Calculate the requested percentages and the efficiency score.
+7. Note: Since the prompt asks to ""show the top 3 highest-paid employees"", the final result set will be filtered to only include those top 3 rows per department.
+</thought_process>
+
+<sql>
+WITH TotalStats AS (
+    SELECT SUM(salary) as total_salary_budget, COUNT(id) as total_employees FROM employees
+),
+DeptStats AS (
+    SELECT 
+        department_id, 
+        SUM(salary) as dept_salary_budget, 
+        COUNT(id) as dept_employee_count
+    FROM employees
+    GROUP BY department_id
+),
+RankedEmployees AS (
+    SELECT 
+        e.name as employee_name,
+        e.salary,
+        e.department_id,
+        ds.dept_salary_budget,
+        ROW_NUMBER() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) as rank
+    FROM employees e
+    JOIN DeptStats ds ON e.department_id = ds.department_id
+)
+SELECT 
+    d.name as department_name,
+    re.employee_name,
+    re.salary,
+    (re.salary / ds.dept_salary_budget) * 100 as pct_of_dept_budget,
+    (ds.dept_salary_budget / ts.total_salary_budget) * 100 as pct_of_total_salary_budget,
+    ((CAST(ds.dept_employee_count AS REAL) / ts.total_employees) / (ds.dept_salary_budget / ts.total_salary_budget)) as budget_efficiency
+FROM RankedEmployees re
+JOIN departments d ON re.department_id = d.id
+JOIN DeptStats ds ON re.department_id = ds.department_id
+CROSS JOIN TotalStats ts
+WHERE re.rank <= 3
+ORDER BY d.name, re.salary DESC;
+</sql>",FAIL,0.75,,SQL executed successfully. Invalid or incomplete analysis results,,"<thought_process>
+1. The query requires several layers of aggregation:
+    - Total salary budget across all departments.
+    - Total salary per department.
+    - Total employee count per department.
+    - Total employee count across the company.
+2. To calculate the ""percentage of total salary budget each department consumes"", I need a subquery or a CTE to get the sum of all salaries.
+3. To find the ""top 3 highest-paid employees"" per department, I need to use a window function (ROW_NUMBER or RANK) partitioned by department_id and ordered by salary descending.
+4. To calculate the ""percentage of the department's budget their salaries represent"", I need the sum of salaries for that specific department.
+5. To calculate the ""budget efficiency"" score: (Department Employee Count / Total Company Employee Count) / (Department Salary / Total Company Salary).
+6. Since SQLite supports Common Table Expressions (CTEs), I will structure the query as follows:
+    - `TotalStats`: Calculate total company salary and total company employee count.
+    - `DeptStats`: Calculate total salary and employee count per department.
+    - `RankedEmployees`: Rank employees by salary within their departments and join with `DeptStats` to get the department's total salary.
+    - Final Select: Filter for the top 3 ranks and perform the final calculations.
+</thought_process>
+
+<sql>
+WITH TotalStats AS (
+    SELECT 
+        SUM(salary) as total_company_salary,
+        COUNT(id) as total_company_employees
+    FROM employees
+),
+DeptStats AS (
+    SELECT 
+        department_id,
+        SUM(salary) as dept_total_salary,
+        COUNT(id) as dept_employee_count
+    FROM employees
+    GROUP BY department_id
+),
+RankedEmployees AS (
+    SELECT 
+        e.name,
+        e.salary,
+        e.department_id,
+        ds.dept_total_salary,
+        ds.dept_employee_count,
+        ROW_NUMBER() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) as rank
+    FROM employees e
+    JOIN DeptStats ds ON e.department_id = ds.department_id
+)
+SELECT 
+    d.name as department_name,
+    (re.salary / ts.total_company_salary) * 100 as pct_of_total_company_salary,
+    re.name as employee_name,
+    (re.salary / re.dept_total_salary) * 100 as pct_of_dept_budget,
+    ((CAST(ds.dept_employee_count AS REAL) / ts.total_company_employees) / 
+     ((ds.dept_total_salary / ts.total_company_salary))) as budget_efficiency
+FROM RankedEmployees re
+JOIN departments d ON re.department_id = d.id
+CROSS JOIN TotalStats ts
+WHERE re.rank <= 3
+ORDER BY d.name, re.salary DESC;
+</sql>",FAIL,0.75,,SQL failed to execute. Invalid or incomplete analysis results,,"<sql>
+WITH DepartmentBudget AS (
+    SELECT 
+        d.id AS department_id,
+        d.name AS department_name,
+        SUM(e.salary) AS total_salary,
+        COUNT(e.id) AS employee_count
+    FROM 
+        departments d
+    JOIN 
+        employees e ON d.id = e.department_id
+    GROUP BY 
+        d.id, d.name
+),
+TotalBudget AS (
+    SELECT 
+        SUM(total_salary) AS total_salary_budget,
+        COUNT(*) AS total_employee_count
+    FROM 
+        DepartmentBudget
+),
+DepartmentStats AS (
+    SELECT 
+        db.department_id,
+        db.department_name,
+        db.total_salary,
+        db.employee_count,
+        (db.total_salary / tb.total_salary_budget) * 100 AS salary_percentage,
+        (db.employee_count / tb.total_employee_count) * 100 AS employee_percentage,
+        (db.employee_count / tb.total_employee_count) / (db.total_salary / tb.total_salary_budget) AS budget_efficiency
+    FROM 
+        DepartmentBudget db
+    CROSS JOIN 
+        TotalBudget tb
+),
+TopEmployees AS (
+    SELECT 
+        e.department_id,
+        e.name,
+        e.salary,
+        (e.salary / db.total_salary) * 100 AS salary_percentage_in_department
+    FROM 
+        employees e
+    JOIN 
+        DepartmentBudget db ON e.department_id = db.department_id
+    ORDER BY 
+        e.department_id, e.salary DESC
+    LIMIT 3
+)
+SELECT 
+    ds.department_name,
+    ds.salary_percentage,
+    ds.employee_percentage,
+    ds.budget_efficiency,
+    te.name AS employee_name,
+    te.salary,
+    te.salary_percentage_in_department
+FROM 
+    DepartmentStats ds
+LEFT JOIN 
+    TopEmployees te ON ds.department_id = te.department_id
+ORDER BY 
+    ds.department_name, te.salary DESC;
+</sql>",FAIL,0.25,,SQL executed successfully. Invalid or incomplete analysis results,,"<sql>
+WITH DepartmentBudget AS (
+    SELECT d.name AS department_name, SUM(e.salary) AS total_salary
+    FROM employees e
+    JOIN departments d ON e.department_id = d.id
+    GROUP BY d.name
+),
+TotalBudget AS (
+    SELECT SUM(total_salary) AS total_company_salary
+    FROM DepartmentBudget
+),
+DepartmentEmployeeCount AS (
+    SELECT d.name AS department_name, COUNT(e.id) AS employee_count
+    FROM employees e
+    JOIN departments d ON e.department_id = d.id
+    GROUP BY d.name
+),
+TotalEmployeeCount AS (
+    SELECT COUNT(*) AS total_company_employees
+    FROM employees
+),
+TopEmployees AS (
+    SELECT e.department_id, e.name, e.salary,
+           ROW_NUMBER() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) as rn
+    FROM employees e
+)
+SELECT db.department_name,
+       (db.total_salary / tb.total_company_salary) * 100 AS salary_percentage,
+       te.name AS employee_name,
+       te.salary,
+       (te.salary / db.total_salary) * 100 AS employee_salary_percentage,
+       (dec.employee_count / tec.total_company_employees) / ((db.total_salary / tb.total_company_salary) * 100) AS budget_efficiency
+FROM DepartmentBudget db
+JOIN TotalBudget tb ON 1=1
+JOIN DepartmentEmployeeCount dec ON db.department_name = dec.department_name
+JOIN TotalEmployeeCount tec ON 1=1
+JOIN TopEmployees te ON db.department_name = (SELECT d.name FROM departments d WHERE d.id = te.department_id)
+WHERE te.rn <= 3
+ORDER BY db.department_name, te.salary DESC;
+</sql>",PASS,1.00,,All assertions passed,,"<thought_process>
+1. **Calculate the percentage of total salary budget each department consumes:**
+   - Sum the salaries of all employees in each department.
+   - Calculate the total salary of all employees.
+   - Divide the sum of each department's salaries by the total salary and multiply by 100 to get the percentage.
+
+2. **Show the top 3 highest-paid employees and what percentage of the department's budget their salaries represent:**
+   - For each department, order employees by salary in descending order.
+   - Limit the results to the top 3 employees.
+   - Calculate the percentage of each employee's salary relative to the department's total salary.
+
+3. **Calculate a 'budget efficiency' score for each department:**
+   - Count the number of employees in each department.
+   - Calculate the percentage of total employees each department represents.
+   - Divide this percentage by the department's percentage of total salary budget to get the 'budget efficiency' score.
+
+4. **Combine all the above steps into a single query:**
+   - Use subqueries and joins to achieve the required calculations and ordering.
+   - Ensure that the results are grouped by department and ordered appropriately.
+
+</thought_process>
+
+<sql>
+WITH DepartmentSalaries AS (
+    SELECT d.id AS department_id, d.name AS department_name, SUM(e.salary) AS total_salary
+    FROM employees e
+    JOIN departments d ON e.department_id = d.id
+    GROUP BY d.id, d.name
+),
+TotalSalaries AS (
+    SELECT SUM(salary) AS total_salary
+    FROM employees
+),
+DepartmentEmployeeCount AS (
+    SELECT department_id, COUNT(*) AS employee_count
+    FROM employees
+    GROUP BY department_id
+),
+TotalEmployeeCount AS (
+    SELECT COUNT(*) AS total_employee_count
+    FROM employees
+),
+DepartmentBudgetPercentage AS (
+    SELECT ds.department_id, ds.department_name, ds.total_salary, ts.total_salary AS total_company_salary,
+           (ds.total_salary / ts.total_salary) * 100 AS budget_percentage
+    FROM DepartmentSalaries ds
+    CROSS JOIN TotalSalaries ts
+),
+TopEmployees AS (
+    SELECT e.department_id, e.name, e.salary, ds.total_salary,
+           (e.salary / ds.total_salary) * 100 AS salary_percentage
+    FROM employees e
+    JOIN DepartmentSalaries ds ON e.department_id = ds.department_id
+    ORDER BY e.department_id, e.salary DESC
+    LIMIT 3
+),
+DepartmentEfficiency AS (
+    SELECT de.department_id, de.department_name, de.budget_percentage,
+           (dec.employee_count / tec.total_employee_count) * 100 AS employee_percentage,
+           (dec.employee_count / tec.total_employee_count) / de.budget_percentage AS budget_efficiency
+    FROM DepartmentBudgetPercentage de
+    JOIN DepartmentEmployeeCount dec ON de.department_id = dec.department_id
+    CROSS JOIN TotalEmployeeCount tec
+)
+SELECT de.department_name, de.budget_percentage, te.name AS employee_name, te.salary, te.salary_percentage, de.budget_efficiency
+FROM DepartmentEfficiency de
+JOIN TopEmployees te ON de.department_id = te.department_id
+ORDER BY de.department_name, te.salary DESC;
+</sql>",FAIL,0.50,,"Expected output to contain ""PARTITION BY""",,"<thought_process>
+1. **Calculate the percentage of total salary budget each department consumes:**
+   - Join the `employees` and `departments` tables on `department_id` and `id`.
+   - Group by department to calculate the total salary for each department.
+   - Calculate the total salary across all departments.
+   - Compute the percentage of the total salary budget for each department.
+
+2. **Show the top 3 highest-paid employees and what percentage of the department's budget their salaries represent:**
+   - For each department, rank employees by salary in descending order.
+   - Limit the results to the top 3 employees per department.
+   - Calculate the percentage of the department's total salary that each of these top employees' salaries represent.
+
+3. **Calculate a 'budget efficiency' score for each department:**
+   - Calculate the percentage of total employees each department has.
+   - Divide this percentage by the department's percentage of total salary budget to get the 'budget efficiency' score.
+
+4. **Combine all the above steps into a single query:**
+   - Use subqueries and window functions to achieve the required calculations and rankings.
+   - Ensure that the results are presented in a clear and structured manner.
+
+</thought_process>
+
+<sql>
+WITH DepartmentSalaries AS (
+    SELECT 
+        d.name AS department_name,
+        SUM(e.salary) AS total_salary,
+        COUNT(e.id) AS employee_count
+    FROM 
+        employees e
+    JOIN 
+        departments d ON e.department_id = d.id
+    GROUP BY 
+        d.name
+),
+TotalSalaries AS (
+    SELECT 
+        SUM(total_salary) AS total_salary_budget,
+        SUM(employee_count) AS total_employee_count
+    FROM 
+        DepartmentSalaries
+),
+DepartmentBudgetPercentage AS (
+    SELECT 
+        ds.department_name,
+        ds.total_salary,
+        ds.employee_count,
+        (ds.total_salary / ts.total_salary_budget) * 100 AS salary_budget_percentage,
+        (ds.employee_count / ts.total_employee_count) * 100 AS employee_percentage
+    FROM 
+        DepartmentSalaries ds
+    CROSS JOIN 
+        TotalSalaries ts
+),
+TopEmployees AS (
+    SELECT 
+        e.name AS employee_name,
+        e.salary,
+        d.name AS department_name,
+        ds.total_salary,
+        RANK() OVER (PARTITION BY d.name ORDER BY e.salary DESC) AS salary_rank
+    FROM 
+        employees e
+    JOIN 
+        departments d ON e.department_id = d.id
+    JOIN 
+        DepartmentSalaries ds ON d.name = ds.department_name
+),
+Top3Employees AS (
+    SELECT 
+        te.employee_name,
+        te.salary,
+        te.department_name,
+        te.total_salary,
+        (te.salary / te.total_salary) * 100 AS salary_percentage
+    FROM 
+        TopEmployees te
+    WHERE 
+        te.salary_rank <= 3
+)
+SELECT 
+    db.department_name,
+    db.salary_budget_percentage,
+    db.employee_percentage,
+    te.employee_name,
+    te.salary,
+    te.salary_percentage,
+    (db.employee_percentage / db.salary_budget_percentage) AS budget_efficiency
+FROM 
+    DepartmentBudgetPercentage db
+LEFT JOIN 
+    Top3Employees te ON db.department_name = te.department_name
+ORDER BY 
+    db.department_name, te.salary DESC;
+</sql>",FAIL,0.75,,"Expected output to contain ""ROW_NUMBER()""",

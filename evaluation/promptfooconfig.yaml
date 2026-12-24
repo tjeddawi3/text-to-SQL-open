@@ -79,3 +79,24 @@ tests:
     assert:
       - type: python
         value: file://tests/test_budget_allocation.py
+
+  - description: "Harder: median salary per department"
+    vars:
+      user_query: "What is the median salary in each department? Show the department name and the median salary."
+    assert:
+      - type: python
+        value: file://tests/test_median_salary.py
+
+  - description: "Harder: hiring by year with a running total"
+    vars:
+      user_query: "For each hire year, show the year, how many employees were hired, the running total of employees hired up to the end of that year, and what percentage of that year's hires earn more than the company-wide average salary."
+    assert:
+      - type: python
+        value: file://tests/test_hiring_by_year.py
+
+  - description: "Harder: longest hiring gap per department"
+    vars:
+      user_query: "For each department, what is the longest gap, in days, between two consecutive hires? Show the department name and the number of days."
+    assert:
+      - type: python
+        value: file://tests/test_hiring_gap.py
