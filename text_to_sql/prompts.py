@@ -72,11 +72,15 @@ def generate_prompt_with_rag(vectordb, query, k=10):
     return generate_prompt_with_cot(schema, query)
 
 
-def generate_retry_prompt(first_prompt, sql, error):
-    """Repeat the full first prompt, then add what went wrong."""
+def generate_retry_prompt(first_prompt, failures):
+    """Repeat the full first prompt, then list every failed attempt so far."""
+    attempts = "\n".join(
+        f"<attempt>\n<failed_sql>\n{sql}\n</failed_sql>\n<error>\n{error}\n</error>\n</attempt>"
+        for sql, error in failures
+    )
     return (
-        f"{first_prompt}\n\n"
-        f"A previous attempt failed.\n<failed_sql>\n{sql}\n</failed_sql>\n"
-        f"<error>\n{error}\n</error>\n\n"
+        f"{first_prompt}\n\nThese attempts failed:\n{attempts}\n\n"
+        "Do not repeat an approach that failed. If an error came up more than once, "
+        "rewrite the query a different way instead of making a small edit.\n"
         "Explain the fix within <thought_process> tags, then give the corrected query within <sql> tags."
     )

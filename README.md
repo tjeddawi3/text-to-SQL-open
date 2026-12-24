@@ -1,50 +1,69 @@
-# Text to SQL with an open-weights model
+# Text to SQL with Gemma 4
 
-A port of Anthropic's [text-to-SQL cookbook guide](https://platform.claude.com/cookbook/capabilities-text-to-sql-guide)
-to any model behind an OpenAI-compatible server. The default is Ollama.
+Ask a question in plain English and get SQL plus its result. Everything runs locally:
+Gemma 4 12B writes the SQL through Ollama, and SQLite runs it.
 
-## Run it
+Ported from Anthropic's [text-to-SQL cookbook guide](https://platform.claude.com/cookbook/capabilities-text-to-sql-guide).
 
-Quit any Ollama that is already running, then start it with a larger context window:
+## Set up
 
-    OLLAMA_CONTEXT_LENGTH=16384 ollama serve
+**In PowerShell**, set the context window, then quit Ollama from the system tray and reopen it:
 
-In a second terminal:
+    setx OLLAMA_CONTEXT_LENGTH 8192
 
+Download the models:
+
+    ollama pull gemma4:12b             # about 8 GB
+    ollama pull qwen3-embedding:0.6b   # about 640 MB
+
+**In Ubuntu**, from the project folder:
+
+    sudo apt install python3.12-venv
+    python3 -m venv .venv
+    source .venv/bin/activate
     pip install -r requirements.txt
-    ollama pull qwen3.8:27b            # 18 GB download; suits a 24 GB GPU
-    ollama pull qwen3-embedding:0.6b
-    python guide.py
 
-With less memory, use a smaller model: `LLM_MODEL=gpt-oss:20b python guide.py`.
+## Run
 
-If replies are slow or cut off, the model may still be thinking before it answers. Ask Ollama
-which thinking values the model accepts, and put one of them in `LLM_EXTRA_BODY`:
+    source .venv/bin/activate          # once per terminal
+    python guide.py                    # demo of all five techniques
+    python guide.py "Who earns most?"  # your own question, with retries
 
-    curl http://localhost:11434/api/show -d '{"model": "qwen3.8:27b"}'
+"SQL executed successfully" means the query ran, not that the answer is right. Check the SQL.
 
-## Evaluate it
+## How it works
 
-    ollama pull gpt-oss:20b            # the config compares two models
+1. `vectordb.py` finds the columns closest to the question.
+2. `prompts.py` builds the prompt from those columns and worked examples.
+3. `llm.py` sends it to Gemma and extracts the SQL.
+4. `database.py` runs the SQL on a read-only connection.
+5. `self_improve.py` sends any errors back to the model, for up to three attempts in total.
+
+## Evaluate
+
+Needs Node.js 24 and a second model to compare (`ollama pull qwen2.5-coder:14b`, 9 GB).
+With the virtual environment active:
+
     cd evaluation
     npx promptfoo@latest eval -c promptfooconfig.yaml -j 1 --no-cache --output ../data/results.csv
     npx promptfoo@latest view
 
-If `python` is not on your PATH, set `PROMPTFOO_PYTHON=python3`.
+Add `--filter-first-n 1` for a quick check. The models are set in `promptfooconfig.yaml`, not
+`config.py`. The retry loop is not tested, and some tests reject correct SQL, so read the failures.
 
-## Settings (environment variables)
+## Settings
 
-| Variable | Default |
-| --- | --- |
-| `LLM_BASE_URL` | `http://localhost:11434/v1` |
-| `LLM_API_KEY` | `ollama` |
-| `LLM_MODEL` | `qwen3.8:27b` |
-| `EMBED_MODEL` | `qwen3-embedding:0.6b` |
-| `LLM_EXTRA_BODY` | `{"reasoning_effort": "none"}` (use `{}` to send nothing extra) |
-| `LLM_MAX_TOKENS` | `4096` |
+Defaults are in `text_to_sql/config.py`. An `export` in the terminal overrides them.
 
-The chat and embedding models share one server address. The evaluation takes its
-model names from `evaluation/promptfooconfig.yaml`, not from `LLM_MODEL`.
+| Variable         | Default                                                        |
+| ---------------- | -------------------------------------------------------------- |
+| `LLM_MODEL`      | `gemma4:12b`                                                   |
+| `EMBED_MODEL`    | `qwen3-embedding:0.6b`                                         |
+| `LLM_BASE_URL`   | `http://localhost:11434/v1` (used for both models)             |
+| `LLM_API_KEY`    | `ollama`                                                       |
+| `LLM_EXTRA_BODY` | `{"reasoning_effort": "none"}` (asks Gemma not to think first) |
+| `LLM_MAX_TOKENS` | `4096`                                                         |
 
-`data/data.db`, the seven `evaluation/tests/test_*.py` files and the test cases in
-`promptfooconfig.yaml` come from the cookbook (MIT, see LICENSE).
+## Credits
+
+The sample database, tests and evaluation questions come from the cookbook (MIT, see `LICENSE`).
