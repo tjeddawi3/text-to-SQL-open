@@ -11,7 +11,7 @@ VECTOR_DB_PATH = ROOT / "data" / "vector_db.json"
 BASE_URL = os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")
 API_KEY = os.getenv("LLM_API_KEY", "ollama")  # Ollama needs a value but ignores it
 
-MODEL_NAME = os.getenv("LLM_MODEL", "qwen3.8:27b")
+MODEL_NAME = os.getenv("LLM_MODEL", "gemma4:12b")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "qwen3-embedding:0.6b")
 
 # Extra fields for each chat request, as JSON. The default asks Ollama to switch off
