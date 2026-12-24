@@ -36,6 +36,14 @@ COT_EXAMPLES = """\
 <sql>SELECT AVG(salary) FROM employees WHERE strftime('%Y', hire_date) = '2022';</sql>
 </example>"""
 
+RULES = (
+    "Rules:\n"
+    "- SQLite drops the decimals when it divides two whole numbers. Multiply by 100.0 or use CAST(... AS REAL).\n"
+    "- Join every table on its id columns and identify people by id, never by name. Names are not unique.\n"
+    "- Only use a column if a table, subquery or CTE in the same FROM clause provides it.\n"
+    "- For the top N rows in each group, use ROW_NUMBER() OVER (PARTITION BY ...). LIMIT applies to the whole result.\n"
+    "- Filter on a window function in an outer query, never in the WHERE or HAVING of the query that defines it."
+)
 SQL_ONLY = "Provide only the SQL query in your response, enclosed within <sql> tags."
 THINK_THEN_SQL = (
     "Within <thought_process> tags, explain your thought process for creating the SQL query.\n"
@@ -48,6 +56,7 @@ def _build(schema, query, instructions, examples=None):
     if examples:
         parts.append(f"<examples>\n{examples}\n</examples>")
     parts.append(f"Convert this natural language query into SQL:\n<query>\n{query}\n</query>")
+    parts.append(RULES)
     parts.append(instructions)
     return "\n\n".join(parts)
 

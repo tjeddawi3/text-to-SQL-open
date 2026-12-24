@@ -1,20 +1,14 @@
-from utils import execute_sql, extract_sql
+"""Average salary in New York departments with more than 5 employees."""
+from utils import compare
+
+REFERENCE_SQL = """
+SELECT AVG(e.salary)
+FROM employees e JOIN departments d ON d.id = e.department_id
+WHERE d.location = 'New York'
+GROUP BY d.id
+HAVING COUNT(*) > 5
+"""
 
 
 def get_assert(output, context):
-    sql = extract_sql(output)
-
-    try:
-        results = execute_sql(sql)
-        execution_success = True
-        result_valid = len(results) > 0 and 40000 < results[0][0] < 200000
-    except Exception as e:
-        execution_success = False
-        result_valid = False
-        print(f"SQL execution error: {e}")
-
-    return {
-        "pass": execution_success and result_valid,
-        "score": 1 if (execution_success and result_valid) else 0,
-        "reason": f"SQL {'executed successfully with valid results' if (execution_success and result_valid) else 'failed or produced invalid results'}.",
-    }
+    return compare(output, REFERENCE_SQL)

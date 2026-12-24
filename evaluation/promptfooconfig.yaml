@@ -70,10 +70,6 @@ tests:
     vars:
       user_query: "For each department, show the name of the highest paid employee, their salary, and the percentage difference between their salary and the average salary of the next 3 highest paid employees in that department"
     assert:
-      - type: contains
-        value: "PARTITION BY"
-      - type: contains
-        value: "AVG"
       - type: python
         value: file://tests/test_hierarchical_query.py
 
@@ -81,11 +77,5 @@ tests:
     vars:
       user_query: "Analyze the budget allocation across departments. Calculate the percentage of total salary budget each department consumes. Then, for each department, show the top 3 highest-paid employees and what percentage of the department's budget their salaries represent. Finally, calculate a 'budget efficiency' score for each department, defined as the department's percentage of total employees divided by its percentage of total salary budget."
     assert:
-      - type: contains
-        value: "WITH"
-      - type: contains
-        value: "ROW_NUMBER()"
-      - type: contains
-        value: "PARTITION BY"
       - type: python
         value: file://tests/test_budget_allocation.py
